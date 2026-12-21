@@ -2,9 +2,15 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta property="og:image" content="https://sakinah-inv.vercel.app/og-image.jpg>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakinah-inv.vercel.app/">
 <meta property="og:title" content="The Wedding of Alam & Wafa | 11 April 2027">
+<meta property="og:description" content="Dengan penuh syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami. Minggu, 11 April 2027.">
+<meta property="og:image" content="https://sakinah-inv.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -12,14 +18,14 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --maroon: #55232b; --maroon2: #71363d; --cream: #f8f1e9; --gold: #c8aa7a; --white: #fffaf5; }
-html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
-body { font-family: 'Poppins', sans-serif; color: var(--maroon); background: var(--cream); overflow-x: hidden; }
+html { scroll-behavior: auto; overscroll-behavior-y: none; scroll-snap-type: none; }
+body { font-family: 'Poppins', sans-serif; color: var(--maroon); background: var(--cream); overflow-x: hidden; overscroll-behavior-y: none; touch-action: pan-y; -webkit-text-size-adjust: 100%; }
 body.locked { overflow: hidden; position: fixed; width: 100%; height: 100%; }
 body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 
-/* EFEK TIMBUL - CUMA REDUP, BIAR NAVIGASI DIEM */
-.reveal, .reveal-left, .reveal-right, .reveal-zoom { opacity: 0; transition: opacity 0.9s ease; will-change: opacity; }
-.reveal.show, .reveal-left.show, .reveal-right.show, .reveal-zoom.show { opacity: 1; }
+/* EFEK TERBIT - muncul dari bawah naik ke atas kayak matahari terbit */
+.reveal, .reveal-left, .reveal-right, .reveal-zoom { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; will-change: opacity, transform; }
+.reveal.show, .reveal-left.show, .reveal-right.show, .reveal-zoom.show { opacity: 1; transform: translateY(0); }
 .d1 { transition-delay: .15s; } .d2 { transition-delay: .35s; } .d3 { transition-delay: .55s; }
 
 /* PANAH - CUMA ↓, SEMBUNYI DI AWAL */
@@ -27,8 +33,8 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 .arrow.show { opacity: 1; pointer-events: auto; }
 @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
 
-/* GALLERY - SEMUA FOTO TERPAMPANG */
-.gallery-section { background: #2a1216; padding: 45px 20px 55px; text-align: center; color: #fff; scroll-snap-align: start; }
+/* GALLERY */
+.gallery-section { background: #2a1216; padding: 45px 20px 55px; text-align: center; color: #fff; }
 .gallery-section h2 { font-family: 'Cormorant Garamond', serif; font-size: 48px; color: #fff; }
 .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px auto 0; max-width: 520px; }
 .gallery-grid img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; cursor: pointer; display: block; }
@@ -41,9 +47,9 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 .lightbox .prev { left: 12px; } .lightbox .next { right: 12px; }
 .lightbox .counter { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 13px; }
 
-/* VIDEO - COVER PAKAI FOTO DULU BIAR NGGAK LAG */
-.video-section { width: 100%; height: 100vh; height: 100dvh; position: relative; overflow: hidden; background: #1b1414; scroll-snap-align: start; }
-.video-section video { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; position: relative; z-index: 1; }
+/* VIDEO */
+.video-section { width: 100%; height: 100vh; height: 100dvh; position: relative; overflow: hidden; background: #1b1414; }
+.video-section video { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; position: relative; z-index: 1; transform: translateZ(0); will-change: transform; }
 #video1 { background: url('cover.png') center / cover no-repeat; background-color: #55232b; }
 
 /* COVER */
@@ -114,13 +120,13 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 /* BRANDING */
 .footer-brand { text-align: center; background: var(--cream); color: var(--maroon); padding: 25px 15px 40px; font-family: 'Cormorant Garamond', serif; font-size: 24px; letter-spacing: 3px; }
 
-/* NAVIGASI - DIEM DI TEMPAT */
+/* NAVIGASI */
 .navigation { display: none; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateZ(0); align-items: center; justify-content: center; gap: 7px; padding: 10px 13px; background: rgba(69,27,35,.95); backdrop-filter: blur(10px); border-radius: 40px; z-index: 1000; box-shadow: 0 5px 25px rgba(0,0,0,.25); will-change: transform; backface-visibility: hidden; }
 .navigation.show { display: flex; }
 .navigation button { width: 38px; height: 38px; background: transparent; border: none; border-radius: 50%; color: white; font-size: 15px; cursor: pointer; }
 .navigation button:hover, .navigation button.active { background: var(--gold); color: var(--maroon); }
 
-/* MUSIK - DIEM DI KANAN ATAS */
+/* MUSIK */
 .music-button { display: none; position: fixed; top: 20px; right: 20px; z-index: 1100; width: 45px; height: 45px; border-radius: 50%; background: rgba(69,27,35,.85); color: white; border: 1px solid rgba(255,255,255,.5); font-size: 17px; cursor: pointer; transform: translateZ(0); will-change: transform; backface-visibility: hidden; }
 .music-button.show { display: block; }
 
@@ -149,7 +155,7 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 </div>
 
 <section class="video-section" id="cover">
-  <video id="video1" src="1.mp4" poster="cover.png" muted loop playsinline preload="auto"></video>
+  <video id="video1" src="1.mp4" poster="cover.png" muted loop playsinline preload="metadata"></video>
   <div class="cover-overlay">
     <div class="guest-name">
       <span>Kepada Yth: Bapak/Ibu/Saudara/i</span>
@@ -164,14 +170,14 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 </section>
 
 <section class="video-section" id="intro">
-  <video id="video2" src="2.mp4" muted loop playsinline preload="auto"></video>
-  <div class="arrow" onclick="goToSection('bride')">↓</div>
+  <video id="video2" src="2.mp4" muted loop playsinline preload="metadata"></video>
+  <div class="arrow" onclick="goToSection('brideVideo')">↓</div>
 </section>
 
 <section id="bride">
   <h1 class="section-title reveal">Bride &amp; Groom</h1>
-  <section class="video-section">
-    <video id="video3" src="3.mp4" muted loop playsinline preload="auto"></video>
+  <section class="video-section" id="brideVideo">
+    <video id="video3" src="3.mp4" muted loop playsinline preload="metadata"></video>
     <div class="arrow" onclick="goToSection('gallery')">↓</div>
   </section>
   <div class="couple-info">
@@ -199,8 +205,8 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 
 <section id="date">
   <h1 class="section-title reveal">Save the Date</h1>
-  <section class="video-section">
-    <video id="video5" src="5.mp4" muted loop playsinline preload="auto"></video>
+  <section class="video-section" id="dateVideo">
+    <video id="video5" src="5.mp4" muted loop playsinline preload="metadata"></video>
     <div class="arrow" onclick="goToSection('location')">↓</div>
   </section>
   <div class="date-content">
@@ -216,7 +222,7 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 </section>
 
 <section class="video-section" id="location">
-  <video id="video6" src="6.mp4" muted loop playsinline preload="auto"></video>
+  <video id="video6" src="6.mp4" muted loop playsinline preload="metadata"></video>
   <div class="arrow" onclick="goToSection('rsvp')">↓</div>
 </section>
 
@@ -253,16 +259,16 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 </section>
 
 <section class="video-section" id="closing">
-  <video id="video7" src="7.mp4" muted loop playsinline preload="auto"></video>
+  <video id="video7" src="7.mp4" muted loop playsinline preload="metadata"></video>
 </section>
 
 <footer class="footer-brand reveal">sakinah.inv</footer>
 
 <nav class="navigation" id="navigation">
   <button onclick="goToSection('intro')" title="Home"><i class="fa-solid fa-house"></i></button>
-  <button onclick="goToSection('bride')" title="Bride & Groom"><i class="fa-solid fa-heart"></i></button>
+  <button onclick="goToSection('brideVideo')" title="Bride & Groom"><i class="fa-solid fa-heart"></i></button>
   <button onclick="goToSection('gallery')" title="Our Gallery"><i class="fa-solid fa-film"></i></button>
-  <button onclick="goToSection('date')" title="Save the Date"><i class="fa-solid fa-calendar-days"></i></button>
+  <button onclick="goToSection('dateVideo')" title="Save the Date"><i class="fa-solid fa-calendar-days"></i></button>
   <button onclick="goToSection('location')" title="Lokasi"><i class="fa-solid fa-location-dot"></i></button>
   <button onclick="goToSection('rsvp')" title="RSVP"><i class="fa-solid fa-envelope"></i></button>
   <button onclick="goToSection('gift')" title="Wedding Gift"><i class="fa-solid fa-gift"></i></button>
@@ -276,7 +282,7 @@ if (guest) { document.getElementById("guestName").textContent = guest.replace(/\
 const videos = Array.from(document.querySelectorAll(".video-section video"));
 const coverVideo = document.getElementById("video1");
 let invitationOpened = false;
-videos.forEach(video => { video.muted = true; video.loop = true; video.playsInline = true; video.preload = "auto"; });
+videos.forEach(video => { video.muted = true; video.loop = true; video.playsInline = true; video.preload = "metadata"; });
 coverVideo.play().catch(() => {});
 const music = document.getElementById("backgroundMusic");
 music.pause(); music.currentTime = 0; music.volume = 0.5;
@@ -291,7 +297,8 @@ async function openInvitation() {
   document.getElementById("openButton").disabled = true;
   music.play().catch(error => { console.log("Musik gagal diputar:", error); });
   coverVideo.pause();
-  goToSection("intro");
+  const intro = document.getElementById("intro");
+  if (intro) intro.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function playActiveVideo(video) {
   if (!video || !invitationOpened) return;
@@ -303,22 +310,20 @@ function goToSection(id) {
   if (!invitationOpened) return;
   const target = document.getElementById(id);
   if (!target) return;
-  const y = target.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top: y, behavior: "smooth" });
-  const video = target.querySelector("video");
-  if (video) { playActiveVideo(video); }
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+/* Observer CUMA play/pause video, TIDAK PERNAH scroll */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     const video = entry.target;
-    if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+    if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
       if (invitationOpened) { playActiveVideo(video); }
       else if (video === coverVideo) { coverVideo.play().catch(() => {}); }
     } else { video.pause(); }
   });
-}, { threshold: [0, 0.6, 1] });
+}, { threshold: [0, 0.4, 1], rootMargin: "0px" });
 videos.forEach(video => { observer.observe(video); });
-/* EFEK TIMBUL - CUMA OPACITY, NGULANG TERUS */
+/* EFEK TERBIT */
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add("show");
@@ -326,7 +331,7 @@ const revealObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.15 });
 document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-zoom").forEach(el => revealObserver.observe(el));
-/* PANAH - MUNCUL 3 DETIK SEBELUM VIDEO SELESAI 1x PUTARAN, VIDEO TETAP LOOP */
+/* PANAH */
 videos.forEach(v => {
   if (v === coverVideo) return;
   const arrow = v.closest("section") ? v.closest("section").querySelector(".arrow") : null;
@@ -410,6 +415,20 @@ function fallbackCopy(text) {
   try { document.execCommand("copy"); alert("Berhasil disalin!"); } catch { alert("Silakan salin secara manual."); }
   textarea.remove();
 }
+/* KUNCI ZOOM TOTAL */
+document.addEventListener('gesturestart', e=>e.preventDefault());
+document.addEventListener('gesturechange', e=>e.preventDefault());
+document.addEventListener('gestureend', e=>e.preventDefault());
+let lastTouch=0;
+document.addEventListener('touchstart', e=>{
+  if(e.touches.length>1) e.preventDefault();
+  const now=Date.now(); if(now-lastTouch<=300) e.preventDefault(); lastTouch=now;
+},{passive:false});
+document.addEventListener('touchmove', e=>{
+  if(e.touches.length>1) e.preventDefault();
+},{passive:false});
+document.addEventListener('wheel', e=>{ if(e.ctrlKey) e.preventDefault(); },{passive:false});
+document.addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey)&&(e.key=='+'||e.key=='-'||e.key=='0')) e.preventDefault(); });
 </script>
 </body>
 </html>
