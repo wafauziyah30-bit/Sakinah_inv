@@ -72,6 +72,9 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 .instagram-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
 .instagram-links a { text-decoration: none; display: flex; align-items: center; gap: 10px; background: var(--maroon); color: white; padding: 12px 22px; border-radius: 30px; font-size: 12px; transition: .3s; }
 .instagram-links a:hover { background: var(--gold); color: var(--maroon); }
+/* TOMBOL IG DI BAWAH VIDEO 3BARU */
+.instagram-below-video { background: var(--cream); text-align: center; padding: 22px 20px 5px; }
+.instagram-below-video .instagram-links { margin-top: 0; }
 
 /* DATE, LOKASI, RSVP */
 .date-content, .location-content, .rsvp, .gift { background: var(--cream); text-align: center; padding: 40px 20px 55px; }
@@ -170,24 +173,27 @@ body.locked #cover { position: fixed; inset: 0; z-index: 3000; }
 </section>
 
 <section class="video-section" id="intro">
-  <video id="video2" src="2.mp4" muted loop playsinline preload="metadata"></video>
+  <video id="video2" src="2baru.mp4" muted loop playsinline preload="metadata"></video>
   <div class="arrow" onclick="goToSection('brideVideo')">↓</div>
 </section>
 
 <section id="bride">
   <h1 class="section-title reveal">Bride &amp; Groom</h1>
   <section class="video-section" id="brideVideo">
-    <video id="video3" src="3.mp4" muted loop playsinline preload="metadata"></video>
+    <video id="video3" src="3baru.mp4" muted loop playsinline preload="metadata"></video>
     <div class="arrow" onclick="goToSection('gallery')">↓</div>
   </section>
-  <div class="couple-info">
-    <h2 class="reveal">Wafa &amp; Alam</h2>
-    <p class="reveal d1" style="text-align: center; margin: 5px 20px;">"Mari saling mengenal dan jalin silaturahmi bersama kami."</p>
-    <p class="follow-text reveal d2" style="font-size: 24px; font-weight: bold; text-align: center; margin-top: 5px;">Our Instagram</p>
-    <div class="instagram-links reveal-zoom d2">
+  <!-- TOMBOL IG BARU - LANGSUNG DI BAWAH VIDEO 3BARU -->
+  <div class="instagram-below-video">
+    <p class="reveal" style="font-size: 24px; font-weight: bold; text-align: center;">Our Instagram</p>
+    <div class="instagram-links reveal-zoom d1">
       <a href="https://www.instagram.com/wafa_nrlfzh?knvt=YjloejE2aWo5M3Q4" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @wafa_nrlfzh</a>
       <a href="https://www.instagram.com/alam_sj?fqnt=MXIzcDhsNTd6dTRt" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> @alam_sj</a>
     </div>
+  </div>
+  <div class="couple-info">
+    <h2 class="reveal">Wafa &amp; Alam</h2>
+    <p class="reveal d1" style="text-align: center; margin: 5px 20px;">"Mari saling mengenal dan jalin silaturahmi bersama kami."</p>
   </div>
 </section>
 
